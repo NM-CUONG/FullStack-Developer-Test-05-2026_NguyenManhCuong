@@ -1,38 +1,114 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.discount-page {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: #f1f2f4;
+  color: #202223;
 }
 
-.App-link {
-  color: #61dafb;
+.discount-shell {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.discount-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.95fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.preview-column {
+  position: sticky;
+  top: 24px;
+}
+
+.option-block {
+  position: relative;
+  padding: 54px 40px 42px;
+  border-bottom: 1px solid #e1e3e5;
+}
+
+.option-block:last-of-type {
+  border-bottom: 0;
+}
+
+.option-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 96px;
+  height: 34px;
+  padding: 10px 14px;
+  background: #f04a2a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.empty-rule {
+  padding: 32px 40px;
+  border-bottom: 1px solid #e1e3e5;
+}
+
+.save-status {
+  padding: 12px 16px;
+  border: 1px solid #aee9d1;
+  border-radius: 8px;
+  background: #f1f8f5;
+  color: #007f5f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.preview-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.preview-table {
+  width: 100%;
+  min-width: 350px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.preview-table th,
+.preview-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e1e3e5;
+  white-space: nowrap;
+}
+
+.preview-table th {
+  color: #6d7175;
+  font-weight: 500;
+}
+
+.preview-table td {
+  color: #202223;
+}
+
+@media (max-width: 900px) {
+  .discount-layout {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .preview-column {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .discount-shell {
+    padding: 20px 12px 36px;
+  }
+
+  .option-block {
+    padding: 52px 16px 28px;
   }
 }

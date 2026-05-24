@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the volume discount form', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByText(/Create volume discount/i)).toBeInTheDocument();
+  expect(screen.getByDisplayValue('Volume discount #2')).toBeInTheDocument();
+  expect(screen.getByText(/Preview/i)).toBeInTheDocument();
 });
